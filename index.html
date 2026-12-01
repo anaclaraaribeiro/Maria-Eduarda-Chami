@@ -485,7 +485,8 @@ html.js .tiles.in .tile.im img{transform:none}
 /* ---------- footer: one card, the photo leaks out of it ---------- */
 .foot{position:relative;background:var(--musgo);color:var(--ink);padding-block:clamp(130px,12vw,190px) calc(env(safe-area-inset-bottom,0px) + 26px)}
 .foot-card{position:relative;max-width:none;margin:0 auto;background:var(--papel);border:0;border-radius:clamp(22px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding:clamp(26px,3vw,48px)}
-.fc-l{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:clamp(260px,22vw,340px)}
+.fc-l{display:flex;flex-direction:column;justify-content:flex-start;gap:26px;min-height:0}
+.fc-l .fc-nav{margin-top:auto;padding-top:clamp(28px,3vw,48px)}
 .fc-logo{display:flex;align-items:center;gap:16px;font-size:10.5px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .fc-logo svg{width:46px;height:46px;flex:none}
 .fc-logo rect{fill:none;stroke:var(--ink);stroke-width:1.3}
@@ -498,7 +499,7 @@ html.js .tiles.in .tile.im img{transform:none}
 .fc-social .ico svg{width:19px;height:19px}
 .fc-social .ico:hover{background:var(--ink);color:var(--papel);border-color:var(--ink)}
 .fc-bottom address{font-style:normal;font-size:13px;line-height:1.5;color:var(--ink-2)}
-.fc-img{margin:calc(-1 * clamp(110px,10vw,170px)) 0 0;position:relative;align-self:stretch}
+.fc-img{margin:calc(-1 * clamp(110px,10vw,170px)) 0 0;position:relative;align-self:start;height:clamp(380px,31vw,500px)}
 .fc-img img{width:100%;height:100%;object-fit:cover;display:block}
 .foot-legal .credit{text-decoration:underline;text-underline-offset:3px;color:var(--papel)}
 .foot-legal .credit:hover{opacity:.7}
