@@ -137,7 +137,7 @@ section{position:relative}
 [id]{scroll-margin-top:84px}
 
 /* ---------- reveals (only when JS runs) ---------- */
-.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
 .mask>span{display:inline-block;will-change:transform}
 html.js .rv .mask>span{transform:translateY(108%);transition:transform 1.1s var(--ease)}
 html.js .rv.in .mask>span{transform:none}
@@ -239,7 +239,7 @@ html.js .intro-txt .iw.on{color:var(--ink)}
 .dim i::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--ink-3)}
 
 /* ---------- projetos ---------- */
-.proj-head{padding-bottom:clamp(48px,6vw,90px);align-items:end;row-gap:24px}
+.proj-head{padding-top:clamp(90px,10vw,160px);padding-bottom:clamp(48px,6vw,90px);align-items:end;row-gap:24px}
 .proj-head .tag{grid-column:1/4}
 .proj-head h2{grid-column:1/8;font-family:var(--f-display);font-size:var(--fs-xl);line-height:.92;letter-spacing:-.025em;margin-top:18px}
 .proj-head p{grid-column:9/13}
@@ -317,11 +317,11 @@ html.js .xf-phr span.past{opacity:0;transform:translateY(-24px)}
 .xf-copy p{color:var(--ink-2);max-width:34ch;font-size:15px}
 .xf-mid{grid-column:5/10;display:grid;justify-items:center;align-self:center}
 .xf-frame{position:relative;height:min(68svh,calc((100vw - 2 * var(--m)) * .36 / .8));aspect-ratio:1000/1250;max-width:100%}
-.xf-paper{position:absolute;inset:0;background:var(--papel);border:1px solid var(--line)}
+.xf-paper{position:absolute;inset:0;background:transparent}
 .xf-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .xf-svg path,.xf-svg rect,.xf-svg line{fill:none;stroke:var(--ink);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .xf-svg .thin{stroke:var(--ink-3);stroke-width:.7}
-.xf-photo{position:absolute;inset:0;overflow:hidden;clip-path:inset(50% 50% 50% 50%)}
+.xf-photo{position:absolute;inset:0;overflow:hidden;clip-path:inset(40% 38% 40% 38%)}
 .xf-photo img{width:100%;height:100%;object-fit:cover}
 .xf-pronto{clip-path:inset(0 100% 0 0)}
 .xf-wipe{position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--papel);box-shadow:0 0 0 .5px rgba(36,33,30,.25);opacity:0;pointer-events:none}
@@ -485,12 +485,13 @@ html.js .tiles.in .tile.im img{transform:none}
 /* ---------- footer: one card, the photo leaks out of it ---------- */
 .foot{position:relative;background:var(--musgo);color:var(--ink);padding-block:clamp(130px,12vw,190px) calc(env(safe-area-inset-bottom,0px) + 26px)}
 .foot-card{position:relative;max-width:none;margin:0 auto;background:var(--papel);border:0;border-radius:clamp(22px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding:clamp(26px,3vw,48px)}
-.fc-l{display:flex;flex-direction:column;justify-content:flex-start;gap:26px;min-height:0}
-.fc-l .fc-nav{margin-top:auto;padding-top:clamp(28px,3vw,48px)}
+.fc-l{display:grid;grid-template-columns:auto auto;grid-template-rows:auto 1fr;justify-content:space-between;align-items:end;column-gap:clamp(32px,4vw,72px);row-gap:clamp(40px,4vw,64px)}
+.fc-l .fc-logo{grid-column:1/-1;align-self:start}
+.fc-l .fc-bottom{justify-items:end;text-align:right}
 .fc-logo{display:flex;align-items:center;gap:16px;font-size:10.5px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .fc-logo svg{width:46px;height:46px;flex:none}
 .fc-logo rect{fill:none;stroke:var(--ink);stroke-width:1.3}
-.fc-nav{display:grid;grid-template-columns:repeat(2,max-content);column-gap:clamp(40px,6vw,110px);row-gap:12px;justify-items:start}
+.fc-nav{display:grid;grid-template-columns:repeat(3,max-content);column-gap:clamp(28px,3.4vw,64px);row-gap:12px;justify-items:start}
 .fc-nav a,.fc-social a{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .fc-nav a:hover,.fc-social a:hover{color:var(--nog)}
 .fc-bottom{display:grid;gap:16px}
@@ -508,7 +509,9 @@ html.js .tiles.in .tile.im img{transform:none}
   .foot{padding-top:150px}
   .foot-card{grid-template-columns:1fr}
   .fc-img{order:-1;margin-top:-140px;aspect-ratio:4/4.4}
-  .fc-l{min-height:0}
+  .fc-l{grid-template-columns:1fr}
+  .fc-nav{grid-template-columns:repeat(2,max-content)}
+  .fc-l .fc-bottom{justify-items:start;text-align:left}
 }
 
 /* ---------- project sheet dialog ---------- */
@@ -1003,7 +1006,7 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
       <figure class="sobre-small">
         <div class="wipe"><img src="assets/img/maria-mesa.jpg" width="486" height="608" loading="lazy" alt="Maria Eduarda Chami sorrindo enquanto escolhe amostras de materiais em seu escritório"></div>
       </figure>
-      <div class="sobre-cap mono"><span>Maria Eduarda Chami</span><span>Arquiteta e Urbanista</span></div>
+      <div class="sobre-cap mono"><span>Maria Eduarda Chami · Arquiteta e Urbanista</span></div>
     </div>
     <div class="sobre-txt">
       <span class="tag">Sobre</span>
@@ -1247,8 +1250,8 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   var ease=function(r){return r<.5?4*r*r*r:1-Math.pow(-2*r+2,3)/2};
   function drawXf(p){
     if(Math.abs(p-lastXf)<0.002)return;lastXf=p;
-    var r=ease(clamp(p/0.26,0,1)),ins=(50*(1-r)).toFixed(2)+'%';
-    xfObra.style.clipPath='inset('+ins+' '+ins+' '+ins+' '+ins+')';
+    var r=ease(clamp(p/0.26,0,1)),iv=(40*(1-r)).toFixed(2)+'%',ih=(38*(1-r)).toFixed(2)+'%';
+    xfObra.style.clipPath='inset('+iv+' '+ih+' '+iv+' '+ih+')';
     xfObra.firstChild.style.transform='scale('+(1.12-0.12*r).toFixed(4)+')';
     var w=ease(clamp((p-0.36)/0.3,0,1));
     xfPronto.style.clipPath='inset(0 '+(100-w*100).toFixed(2)+'% 0 0)';
