@@ -185,16 +185,17 @@ html.s4 .hdr{opacity:1;transform:none}
 .hero{position:relative;height:100svh;min-height:680px;overflow:hidden;background:var(--cal);color:var(--ink)}
 .hero-media{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
 .hero-img{position:absolute;top:0;bottom:0;left:50%;width:50%;height:100%;object-fit:cover;object-position:50% 50%}
-.flash{position:absolute;inset:0;transition:opacity .9s var(--ease) .5s}
+.flash{position:absolute;inset:24% 37% 24% 37%;transition:opacity .9s var(--ease) .5s}
 .flash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.flash img{transition:opacity .45s var(--ease)}
 .flash img.on{opacity:1}
 html:not(.js) .flash,html.s2 .flash{opacity:0}
-html.js .hero-media{clip-path:inset(34% 43.5% 34% 43.5%);transition:clip-path 1.5s var(--ease-io),opacity .5s var(--ease)}
+html.js .hero-media{clip-path:inset(24% 37% 24% 37%);transition:clip-path 1.5s var(--ease-io),opacity .5s var(--ease)}
 html.js:not(.s1) .hero-media{opacity:0}
 html.js .hero-img{transform:scale(1.12);transition:transform 2.2s var(--ease)}
 html.s2 .hero-media{clip-path:inset(0 0 0 50%)}
 html.s2 .hero-img{transform:scale(1)}
-.ld{position:absolute;left:50%;top:calc(66% + 16px);transform:translateX(-50%);display:flex;gap:28px;white-space:nowrap;color:var(--ink-2);transition:opacity .5s}
+.ld{position:absolute;left:50%;top:calc(76% + 18px);transform:translateX(-50%);display:flex;gap:28px;white-space:nowrap;color:var(--ink-2);transition:opacity .5s}
 .ld b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
 html:not(.js) .ld,html.s2 .ld,html:not(.s1) .ld{opacity:0}
 .hero-in{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 1fr;padding-top:calc(env(safe-area-inset-top,0px) + 120px);padding-bottom:clamp(30px,5vh,56px)}
@@ -626,9 +627,10 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   .hero{height:auto;min-height:0}
   .hero-media{bottom:auto;height:66svh;clip-path:inset(0)}
   .hero-img{left:0;width:100%}
-  html.js .hero-media{clip-path:inset(31% 28% 31% 28%)}
+  html.js .hero-media{clip-path:inset(18% 16% 18% 16%)}
+  .flash{inset:18% 16% 18% 16%}
   html.s2 .hero-media{clip-path:inset(0)}
-  .ld{top:calc(66svh * .69 + 8px);gap:18px}
+  .ld{top:calc(66svh * .82 + 10px);gap:18px}
   .hero-in{display:block;height:auto;padding-top:calc(66svh + 48px);padding-bottom:10px}
   .hero-l{padding-right:0;display:grid;gap:26px}
   .hero-k{display:none}
@@ -757,14 +759,12 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   <div class="hero-media" id="heroMedia">
     <img class="hero-img" src="assets/img/m-sala.jpg" width="1400" height="1750" alt="Sala de estar de apartamento projetado por Maria Eduarda Chami, com painel de pedra iluminado, sofá terracota e folhagens junto à janela" fetchpriority="high">
     <div class="flash" id="flash" aria-hidden="true">
-      <img src="assets/img/m-loja.jpg" width="2200" height="1467" alt="">
-      <img src="assets/img/m-reuniao.jpg" width="2200" height="1467" alt="">
+      <img src="assets/img/m-residencia-v.jpg" width="1100" height="1375" alt="">
       <img src="assets/img/m-cozinha.jpg" width="900" height="1600" alt="">
-      <img src="assets/img/m-residencia.jpg" width="2200" height="1467" alt="">
-      <img src="assets/img/m-sala.jpg" width="1400" height="1750" alt="">
+      <img src="assets/img/m-sala-detalhe.jpg" width="1000" height="1250" alt="">
     </div>
   </div>
-  <div class="ld mono" aria-hidden="true"><span>Maria Eduarda Chami</span><b id="ldN">01 / 06</b></div>
+  <div class="ld mono" aria-hidden="true"><span>Maria Eduarda Chami</span><b id="ldN">01 / 03</b></div>
   <div class="hero-in wrap">
     <div class="hero-l">
       <p class="hero-k mono h-fade">Arquiteta e Urbanista · Irati, PR</p>
@@ -1190,13 +1190,13 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   function seq(){
     if(RM){root.classList.add('s1','s2','s3','s4');return}
     // loader: a quick run of project images inside the small frame, then the frame opens
-    var fl=$$('#flash img'),ldN=$('#ldN'),step=mqDesk.matches?260:200,k=0;
+    var fl=$$('#flash img'),ldN=$('#ldN'),step=mqDesk.matches?850:750,k=0;
     var add=function(c,t){setTimeout(function(){root.classList.add(c)},t)};
     fl[0].classList.add('on');add('s1',80);
     var iv=setInterval(function(){
       k++;fl.forEach(function(im,i){im.classList.toggle('on',i===k)});
-      ldN.textContent='0'+Math.min(k+1,6)+' / 06';
-      if(k>=fl.length){clearInterval(iv);var t=mqDesk.matches?420:300;add('s2',t);add('s3',t+800);add('s4',t+1500)}
+      ldN.textContent='0'+Math.min(k+1,3)+' / 03';
+      if(k>=fl.length-1){clearInterval(iv);var t=step;add('s2',t);add('s3',t+800);add('s4',t+1500)}
     },step);
   }
   var heroImg=$('.hero-media img');
