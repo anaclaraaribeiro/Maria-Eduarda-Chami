@@ -747,9 +747,17 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   /* projetos: um por vez */
   .slides{overscroll-behavior-x:contain}
   .slide{scroll-snap-stop:always}
-  /* materia: foto e texto em xadrez, como no desktop */
-  .tile:nth-child(1){order:1}.tile:nth-child(2){order:2}.tile:nth-child(4){order:3}.tile:nth-child(3){order:4}
-  .tile:nth-child(6){order:5}.tile:nth-child(5){order:6}.tile:nth-child(n+7){order:7}
+  /* materia: so duas cores em xadrez e o texto da Inusitta */
+  .tile:nth-child(1){order:1}.tile:nth-child(2){order:2}.tile:nth-child(4){order:3}.tile:nth-child(3){order:4}.tile.txt{order:5}
+  .tile:nth-child(5),.tile:nth-child(6),.tile:nth-child(n+8){display:none}
+  /* titulos curtos em uma linha */
+  #svc-t .mask,#proc-t .mask{display:inline-block;vertical-align:top}
+  #svc-t .mask:first-child,#proc-t .mask:first-child{margin-right:.22em}
+  #svc-t{font-size:clamp(44px,13vw,60px)}
+  #proc-t{font-size:clamp(38px,11vw,52px)}
+  /* sem isto o navegador empurra a pagina e o item parece abrir para cima */
+  html,body{overflow-anchor:none}
+  .faq-list{border-top-color:var(--line)}
   /* hero e loading centralizado na tela */
   .hero{--hh:56svh}
   .hero-media{height:100svh;bottom:auto}
@@ -801,11 +809,16 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   .tile.txt .btn{width:100%}
   /* mapa */
   .local{padding-top:84px}
-  .map-band{background:#fff}
-  .map-svg{height:48svh}
-  .map-card{margin:0;padding:28px max(var(--m),env(safe-area-inset-left,0px)) 36px}
+  .map-band{background:#fff;margin:0 var(--m);overflow:visible}
+  .map-svg{height:min(44svh,400px);overflow:hidden}
+  .map-svg svg{position:absolute;left:0;top:-27%;height:154%}
+  .m-bg{fill:#F3F0EA}.m-bld{fill:#E6E1D8;stroke:none}.m-min path,.m-maj path,.m-min,.m-maj{stroke:#fff}
+  .m-lab text{fill:#5E574F}
+  .m-pin{--ink:var(--moss,#5C6652)}
+  .m-pin circle:last-child{r:9px;stroke:#fff;stroke-width:3px}
+  .map-card{margin:0;padding:26px 22px 22px}
   .map-card .btn{justify-self:stretch}
-  .map-credit{position:absolute;top:calc(48svh - 20px);right:10px;bottom:auto;padding:0;font-size:8px}
+  .map-credit{position:absolute;top:100%;left:0;right:auto;bottom:auto;padding:10px 0 0;font-size:8px}
   .faq{padding-block:84px}
   .cta{padding-block:84px 72px}
   .cta-list{margin-top:40px}
@@ -1430,6 +1443,16 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   // mobile inline images reuse the stage images
   items.forEach(function(it,i){var f=it.querySelector('.svc-inline');var im=document.createElement('img');im.loading='lazy';im.alt=stImgs[i].alt;im.width=stImgs[i].width;im.height=stImgs[i].height;im.style.objectPosition=stImgs[i].style.objectPosition;im.dataset.src=stImgs[i].getAttribute('src');f.appendChild(im)});
   function loadInline(it){var im=it.querySelector('.svc-inline img');if(im&&!im.src&&!mqDesk.matches){im.src=im.dataset.src}}
+  /* no celular, o item tocado fica parado na tela e o conteudo abre para baixo,
+     mesmo quando outro item aberto acima dele se fecha */
+  function pinned(btn,panels,fn){
+    if(mqDesk.matches){fn();return}
+    var t0=btn.getBoundingClientRect().top,up=panels.filter(function(p){return p.compareDocumentPosition(btn)&4});
+    up.forEach(function(p){p.style.transition='none'});
+    fn();
+    var d=btn.getBoundingClientRect().top-t0;if(Math.abs(d)>.5)scrollBy(0,d);
+    requestAnimationFrame(function(){up.forEach(function(p){p.style.transition=''})});
+  }
   function openSvc(i,toggle){
     items.forEach(function(it,k){
       var open=k===i?(toggle?!it.classList.contains('is-open'):true):false;
@@ -1442,7 +1465,7 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   }
   items.forEach(function(it,i){
     var b=it.querySelector('.svc-btn');
-    b.addEventListener('click',function(){openSvc(i,!mqDesk.matches)});
+    b.addEventListener('click',function(){pinned(b,$$('.svc-panel'),function(){openSvc(i,!mqDesk.matches)})});
     b.addEventListener('mouseenter',function(){if(mqDesk.matches)openSvc(i,false)});
     b.addEventListener('focus',function(){if(mqDesk.matches)openSvc(i,false)});
   });
@@ -1454,8 +1477,10 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   $$('.qa button').forEach(function(b){
     b.addEventListener('click',function(){
       var li=b.closest('.qa'),open=!li.classList.contains('open');
+      pinned(b,$$('.qa .ans'),function(){
       $$('.qa').forEach(function(q){q.classList.remove('open');q.querySelector('button').setAttribute('aria-expanded','false')});
       if(open){li.classList.add('open');b.setAttribute('aria-expanded','true')}
+      });
     });
   });
 
