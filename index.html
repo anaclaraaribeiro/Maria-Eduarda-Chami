@@ -505,6 +505,13 @@ html.js .tiles.in .tile.im img{transform:none}
 .foot-legal .credit{text-decoration:underline;text-underline-offset:3px;color:var(--papel)}
 .foot-legal .credit:hover{opacity:.7}
 .foot-legal{max-width:none;margin:26px auto 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,245,241,.75)}
+/* the contacts only fit beside the menu on wide screens */
+@media (min-width:900px) and (max-width:1600px){
+  .fc-l{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;row-gap:32px}
+  .fc-nav{column-gap:clamp(20px,2.6vw,44px)}
+  .fc-l .fc-bottom{display:flex;align-items:center;gap:22px;justify-self:start;text-align:left}
+  .fc-social{flex:none}
+}
 @media (max-width:899px){
   .foot{padding-top:150px}
   .foot-card{grid-template-columns:1fr}
