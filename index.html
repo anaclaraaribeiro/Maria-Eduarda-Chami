@@ -515,7 +515,7 @@ html.js .tiles.in .tile.im img{transform:none}
 }
 
 /* ---------- project sheet dialog ---------- */
-.sheet{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent}
+.sheet{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;color:var(--ink)}
 .sheet::backdrop{background:rgba(36,33,30,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .sheet-in{position:absolute;inset:clamp(0px,2vw,28px);background:var(--papel);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);overflow:hidden}
 .sheet[open] .sheet-in{animation:sheetIn .7s var(--ease)}
@@ -825,7 +825,7 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
     </article>
     <article class="slide" tabindex="0" role="button" aria-haspopup="dialog" data-cursor="Ver projeto" data-p="1" aria-label="Ver Loja, projeto comercial">
       <div class="slide-in">
-        <figure class="sl sl-full"><img src="assets/img/m-loja.jpg" width="2200" height="1467" loading="lazy" alt="Fachada de loja com toldos cinza, coluna revestida em madeira e vitrines amplas"></figure>
+        <figure class="sl sl-full"><img src="assets/img/m-loja.jpg" width="2200" height="1467" loading="lazy" alt="Fachada de loja com toldos cinza, coluna de tijolinho e vitrines amplas"></figure>
         <div class="slide-ui wrap">
           <div class="slide-row"><span class="chip">Comercial</span><span class="mono">02 / 04</span></div>
           <h3>Loja de <em>rua</em></h3>
@@ -927,7 +927,7 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
       <div class="svc-frame" id="svcFrame"><div class="svc-par" id="svcPar">
         <img class="on" src="assets/img/m-residencia-v.jpg" width="1100" height="1375" loading="lazy" alt="Fachada de residência contemporânea com volumes brancos e coluna de pedra">
         <img src="assets/img/copa-armarios.jpg" width="900" height="1125" loading="lazy" alt="Armários em madeira clara com iluminação embutida e vaso com flores secas">
-        <img src="assets/img/m-loja-detalhe.jpg" width="1000" height="1250" loading="lazy" alt="Coluna revestida em madeira entre os toldos e as vitrines de loja">
+        <img src="assets/img/m-loja-detalhe.jpg" width="1000" height="1250" loading="lazy" alt="Coluna de tijolinho entre os toldos e as vitrines de loja">
         <img src="assets/img/m-casa-jardim.jpg" width="900" height="1600" loading="lazy" alt="Fachada de residência com canteiro de gramíneas ornamentais e piso de pedra">
         <img src="assets/img/materiais-mesa.jpg" width="900" height="544" loading="lazy" alt="Maria Eduarda escolhendo amostras de madeira e revestimentos com o cliente">
       </div></div>
@@ -1364,7 +1364,7 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   /* ---------- project sheet ---------- */
   var P=[
     {t:'Residência',tag:'Residencial',p:'Arquitetura residencial com volumes simples, linhas retas e materiais naturais em pontos de destaque, como a coluna de pedra. Uma casa pensada para a rotina da família e para envelhecer bem.',f:[['Projeto','Residência'],['Tipologia','Residencial'],['Etapa','Obra entregue'],['Serviço','Projeto arquitetônico']]},
-    {t:'Loja de <em>rua</em>',tag:'Comercial',p:'Fachada comercial com toldos, vitrines amplas e uma coluna em madeira que marca a entrada: arquitetura que chama atenção no primeiro olhar e fortalece a presença da marca na rua.',f:[['Projeto','Loja de rua'],['Tipologia','Comercial'],['Etapa','Obra entregue'],['Serviço','Arquitetura comercial']]},
+    {t:'Loja de <em>rua</em>',tag:'Comercial',p:'Fachada comercial com toldos, vitrines amplas e uma coluna de tijolinho que marca a entrada: arquitetura que chama atenção no primeiro olhar e fortalece a presença da marca na rua.',f:[['Projeto','Loja de rua'],['Tipologia','Comercial'],['Etapa','Obra entregue'],['Serviço','Arquitetura comercial']]},
     {t:'Sala de <em>reuniões</em>',tag:'Corporativo',p:'Ambiente corporativo com painel marmorizado, iluminação indireta em arandelas e mesa ampla, pensado para receber clientes com conforto e identidade.',f:[['Projeto','Sala de reuniões'],['Tipologia','Corporativo'],['Etapa','Obra entregue'],['Serviço','Projeto de interiores']]},
     {t:'Casa <em>e</em> Decor',tag:'Comercial',p:'Loja de decoração com estantes para exposição, mesa central em madeira e iluminação em trilho, organizada para o cliente circular, ver e tocar os produtos.',f:[['Projeto','Casa e Decor'],['Tipologia','Comercial'],['Etapa','Obra entregue'],['Serviço','Interiores comerciais']]}
   ];
