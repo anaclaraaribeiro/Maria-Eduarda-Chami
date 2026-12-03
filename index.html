@@ -737,6 +737,19 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
 @media (max-width:899px){
   body::after{display:none}
   p,.lead{text-wrap:pretty}
+  /* barra: entra deslizando (o vidro desfocado falha durante fade) e nao muda de tamanho ao rolar */
+  html.js .hdr{opacity:1;transform:translateY(calc(-100% - 40px));transition:transform .9s var(--ease)}
+  html.s4 .hdr{transform:none}
+  .hdr-in,.hdr.is-pill .hdr-in{padding:7px 6px 7px 18px;transition:none}
+  /* menu: fecha com a mesma animacao da abertura */
+  .mnav{transition:clip-path .8s var(--ease-io),visibility 0s linear .8s}
+  .mnav.open{transition:clip-path .8s var(--ease-io),visibility 0s}
+  /* projetos: um por vez */
+  .slides{overscroll-behavior-x:contain}
+  .slide{scroll-snap-stop:always}
+  /* materia: foto e texto em xadrez, como no desktop */
+  .tile:nth-child(1){order:1}.tile:nth-child(2){order:2}.tile:nth-child(4){order:3}.tile:nth-child(3){order:4}
+  .tile:nth-child(6){order:5}.tile:nth-child(5){order:6}.tile:nth-child(n+7){order:7}
   /* hero e loading centralizado na tela */
   .hero{--hh:56svh}
   .hero-media{height:100svh;bottom:auto}
@@ -756,12 +769,12 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   /* projetos e galeria */
   .proj-head{padding-top:84px;padding-bottom:36px}
   .slide{height:64svh}
-  .gal-grid{row-gap:34px}
+  .gal-grid{row-gap:38px;column-gap:14px;padding-bottom:52px}
   .gi,.gi:nth-child(even),.gi:nth-child(3n+2){margin-top:0}
-  .gi figcaption{grid-template-columns:1fr;gap:1px;margin-top:10px;padding-top:0;border:0}
-  .gi figcaption span{font-size:14px;letter-spacing:0!important;text-transform:none}
-  .gi figcaption small,.gi figcaption span:nth-child(3){display:none}
-  .gi figcaption span:nth-child(2){font-size:13px;color:var(--ink-3)}
+  .gi:nth-child(even){position:relative;top:52px}
+  .gi figcaption{grid-template-columns:1fr;gap:5px;margin-top:12px;padding-top:10px}
+  .gi figcaption span{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px;align-items:baseline;font-size:9.5px;letter-spacing:.03em!important}
+  .gi figcaption span small{font-size:8px}
   .svc{padding-block:72px}
   /* criar para transformar */
   .xf{height:200vh}
