@@ -1443,18 +1443,10 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   // mobile inline images reuse the stage images
   items.forEach(function(it,i){var f=it.querySelector('.svc-inline');var im=document.createElement('img');im.loading='lazy';im.alt=stImgs[i].alt;im.width=stImgs[i].width;im.height=stImgs[i].height;im.style.objectPosition=stImgs[i].style.objectPosition;im.dataset.src=stImgs[i].getAttribute('src');f.appendChild(im)});
   function loadInline(it){var im=it.querySelector('.svc-inline img');if(im&&!im.src&&!mqDesk.matches){im.src=im.dataset.src}}
-  /* no celular, o item tocado fica parado na tela e o conteudo abre para baixo,
-     mesmo quando outro item aberto acima dele se fecha */
-  function pinned(btn,panels,fn){
-    if(mqDesk.matches){fn();return}
-    var t0=btn.getBoundingClientRect().top,up=panels.filter(function(p){return p.compareDocumentPosition(btn)&4});
-    up.forEach(function(p){p.style.transition='none'});
-    fn();
-    var d=btn.getBoundingClientRect().top-t0;if(Math.abs(d)>.5)scrollBy(0,d);
-    requestAnimationFrame(function(){up.forEach(function(p){p.style.transition=''})});
-  }
+  /* no celular cada item abre e fecha sozinho: nada acima dele muda, a tela nao se move */
   function openSvc(i,toggle){
     items.forEach(function(it,k){
+      if(toggle&&k!==i)return;
       var open=k===i?(toggle?!it.classList.contains('is-open'):true):false;
       it.classList.toggle('is-open',open);
       it.querySelector('.svc-btn').setAttribute('aria-expanded',open);
@@ -1465,7 +1457,7 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   }
   items.forEach(function(it,i){
     var b=it.querySelector('.svc-btn');
-    b.addEventListener('click',function(){pinned(b,$$('.svc-panel'),function(){openSvc(i,!mqDesk.matches)})});
+    b.addEventListener('click',function(){openSvc(i,!mqDesk.matches)});
     b.addEventListener('mouseenter',function(){if(mqDesk.matches)openSvc(i,false)});
     b.addEventListener('focus',function(){if(mqDesk.matches)openSvc(i,false)});
   });
@@ -1477,10 +1469,8 @@ h1 em,h2 em,h3 em,.xf-phr span em,.quote blockquote{color:var(--musgo)}
   $$('.qa button').forEach(function(b){
     b.addEventListener('click',function(){
       var li=b.closest('.qa'),open=!li.classList.contains('open');
-      pinned(b,$$('.qa .ans'),function(){
-      $$('.qa').forEach(function(q){q.classList.remove('open');q.querySelector('button').setAttribute('aria-expanded','false')});
+      $$('.qa').forEach(function(q){if(!mqDesk.matches&&q!==li)return;q.classList.remove('open');q.querySelector('button').setAttribute('aria-expanded','false')});
       if(open){li.classList.add('open');b.setAttribute('aria-expanded','true')}
-      });
     });
   });
 
